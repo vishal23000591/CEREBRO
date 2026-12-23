@@ -233,7 +233,7 @@ export default function Chat() {
           <div className="chat-panel">
             <div className="chat-panel-messages">
               {messages.length === 0 && (
-                <div className="empty-state">Ask anything about {topic.title} — Bodhi will answer using your textbook.</div>
+                <div className="empty-state">Ask anything about {topic.title} — Cerebro will answer using your textbook.</div>
               )}
               {messages.map((m) => (
                 <ChatBubble

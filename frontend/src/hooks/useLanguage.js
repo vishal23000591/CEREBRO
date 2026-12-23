@@ -1,6 +1,6 @@
 import { useCallback, useState } from "react";
 
-const KEY = "bodhi_language";
+const KEY = "cerebro_language";
 
 /** Persists the student's English/Tamil toggle across sessions. Only the
  * tutoring flows (teach, teach-back, practice, ask-a-doubt) read this —

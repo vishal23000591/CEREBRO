@@ -1,7 +1,7 @@
-# BODHI — Technical Architecture
+# CEREBRO — Technical Architecture
 ### Your book. Your language. Your understanding.
 
-> A textbook-grounded AI tutor. The student uploads a textbook (PDF), Bodhi turns it into topics, and the student picks a topic and asks doubts — answered only from that textbook, in a chat interface that feels like a study app for school students, not a generic AI tool.
+> A textbook-grounded AI tutor. The student uploads a textbook (PDF), Cerebro turns it into topics, and the student picks a topic and asks doubts — answered only from that textbook, in a chat interface that feels like a study app for school students, not a generic AI tool.
 
 This document locks the **tech stack** and **system design** for the build:
 
@@ -20,7 +20,7 @@ This document locks the **tech stack** and **system design** for the build:
 
 ## 1. Product Shape
 
-Bodhi is **not** a general chatbot. Every answer must come from the uploaded textbook.
+Cerebro is **not** a general chatbot. Every answer must come from the uploaded textbook.
 
 ```
 Upload PDF
@@ -35,17 +35,17 @@ Chunk text → OpenRouter embeddings → store in ChromaDB
    ↓
 Student picks a topic from the generated list
    ↓
-Bodhi teaches the topic (grounded explanation)
+Cerebro teaches the topic (grounded explanation)
    ↓
 Student clicks "I Understood"
    ↓
-Bodhi asks a teach-back question on that topic
+Cerebro asks a teach-back question on that topic
    ↓
 Student answers in their own words
    ↓
 Diagnosis Agent scores the answer (% understanding + misconceptions)
    ↓
-Bodhi generates 5 MCQs + 2 short-answer questions on the topic
+Cerebro generates 5 MCQs + 2 short-answer questions on the topic
    ↓
 Student attempts practice → each answer scored, wrong ones explained
    ↓
@@ -235,7 +235,7 @@ async def generate_topics(text: str) -> list[dict]:
 
 ## 5. Embedding + ChromaDB (RAG for Doubts)
 
-Extracted text is chunked and embedded so that when the student asks a doubt, Bodhi retrieves only the relevant grounded passages — never answering from general knowledge.
+Extracted text is chunked and embedded so that when the student asks a doubt, Cerebro retrieves only the relevant grounded passages — never answering from general knowledge.
 
 ```
 EXTRACTED_TEXT (per page)
@@ -272,7 +272,7 @@ ChromaDB.query(collection=document_id, query_embedding,
         │
         ▼
 Build grounded prompt:
-  SYSTEM: "You are Bodhi. Answer ONLY using the provided textbook
+  SYSTEM: "You are Cerebro. Answer ONLY using the provided textbook
   excerpts. If the question is out of scope, say so — do not guess."
   CONTEXT: <retrieved chunks with page numbers>
   QUESTION: <student question>
@@ -291,10 +291,10 @@ Stream/return answer to chat window
 
 ## 6. Teach-Back → Score → Practice (5 MCQs + 2 Short Answers)
 
-This is the loop from the uploaded architecture doc that makes Bodhi more than a Q&A chatbot: after the student says **"I Understood"** on a topic, Bodhi checks that understanding before moving on.
+This is the loop from the uploaded architecture doc that makes Cerebro more than a Q&A chatbot: after the student says **"I Understood"** on a topic, Cerebro checks that understanding before moving on.
 
 ```
-Bodhi teaches the topic (grounded explanation, from RAG context)
+Cerebro teaches the topic (grounded explanation, from RAG context)
         │
         ▼
 Student clicks [ I Understood ]
@@ -630,7 +630,7 @@ frontend/
 
 The brief: use the logo's **elegant peach/cream** background, and make the product feel like a friendly study app, not a technical AI console (no dark mode, no terminal-green, no cold blues).
 
-**Color tokens** (sampled from the Bodhi logo — sun, soil, and leaf):
+**Color tokens** (sampled from the Cerebro logo — sun, soil, and leaf):
 
 ```css
 :root {
@@ -658,7 +658,7 @@ The brief: use the logo's **elegant peach/cream** background, and make the produ
 - **Left sidebar** (peach-tan `--bg-sidebar`): "+ New chat" button in warm gold, search box, chat history list grouped by *Today / Yesterday / This week*, each item = document/topic title with a small book icon. Active chat highlighted with a soft terracotta left-border, not a harsh blue.
 - **Main panel** (`--bg-surface` cards on `--bg-page`): rounded corners (16–20px), soft drop shadows, generous padding — feels like a notebook/workbook, not a dashboard.
 - **Typography:** a rounded, friendly sans-serif (e.g. Nunito, Poppins, or Quicksand) instead of a technical mono/grotesk — this alone is what makes it read as "for students," not "for developers."
-- **Chat bubbles:** student messages in a soft terracotta-tinted bubble; Bodhi's answers in a cream card with a small leaf icon avatar (matching the logo's leaf) instead of a robot/AI icon. Grounded answers show a small "📖 p.12" source chip instead of a plain citation link.
+- **Chat bubbles:** student messages in a soft terracotta-tinted bubble; Cerebro's answers in a cream card with a small leaf icon avatar (matching the logo's leaf) instead of a robot/AI icon. Grounded answers show a small "📖 p.12" source chip instead of a plain citation link.
 - **Empty/upload state:** large, illustrated upload box with soft rounded corners, gold dashed border, "📚 Drop your textbook here" — playful, not a bare file-input.
 - **No neon, no glassmorphism, no dark theme by default** — this is a deliberate anti-"AI product" choice per the brief.
 
@@ -666,15 +666,15 @@ The brief: use the logo's **elegant peach/cream** background, and make the produ
 
 ```
 ┌───────────────┬─────────────────────────────────────────────┐
-│  🌱 BODHI      │   Photosynthesis                    👤 Vishal │
+│  🌱 CEREBRO    │   Photosynthesis                    👤 Vishal │
 │               │  ──────────────────────────────────────────  │
 │  + New chat   │                                               │
-│  🔍 Search    │   [Bodhi]  Photosynthesis is how plants...   │
+│  🔍 Search    │   [Cerebro]  Photosynthesis is how plants... │
 │  ──────────   │            📖 p.12                            │
 │  Today        │                                               │
 │   📄 Photo..  │              [You]  why do plants need water? │
 │  Yesterday    │                                               │
-│   📄 Chap 3   │   [Bodhi]  Great question! According to...   │
+│   📄 Chap 3   │   [Cerebro]  Great question! According to... │
 │               │            📖 p.13                            │
 │               │  ──────────────────────────────────────────  │
 │               │   [ Type your doubt...              ] [Send] │

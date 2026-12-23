@@ -13,7 +13,7 @@ describe("useLanguage", () => {
   });
 
   it("reads a previously stored language", () => {
-    localStorage.setItem("bodhi_language", "ta");
+    localStorage.setItem("cerebro_language", "ta");
     const { result } = renderHook(() => useLanguage());
     expect(result.current[0]).toBe("ta");
   });
@@ -23,7 +23,7 @@ describe("useLanguage", () => {
     act(() => result.current[1]("ta"));
 
     expect(result.current[0]).toBe("ta");
-    expect(localStorage.getItem("bodhi_language")).toBe("ta");
+    expect(localStorage.getItem("cerebro_language")).toBe("ta");
 
     const { result: result2 } = renderHook(() => useLanguage());
     expect(result2.current[0]).toBe("ta");

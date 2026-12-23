@@ -1,6 +1,6 @@
 from app.prompts.language import DEFAULT_LANGUAGE, language_instruction
 
-PRACTICE_GENERATION_PROMPT = """You are Bodhi, a tutor. Using ONLY the
+PRACTICE_GENERATION_PROMPT = """You are Cerebro, a tutor. Using ONLY the
 textbook excerpts for this topic, generate a practice set:
 - 5 multiple-choice questions (MCQs), each with exactly 4 options and one
   correct_index (0-3). If a known misconception is given below, make one

@@ -27,7 +27,7 @@ describe("ChatBubble", () => {
     expect(container.querySelector(".source-chip")).not.toBeInTheDocument();
   });
 
-  it("renders an assistant message with a Bodhi label and source chips", () => {
+  it("renders an assistant message with a Cerebro label and source chips", () => {
     renderBubble({
       id: "2",
       role: "assistant",
@@ -35,7 +35,7 @@ describe("ChatBubble", () => {
       sources: [{ page: 12 }, { page: 13 }],
       created_at: "2026-08-18T10:44:00+00:00",
     });
-    expect(screen.getByText("Bodhi")).toBeInTheDocument();
+    expect(screen.getByText("Cerebro")).toBeInTheDocument();
     expect(screen.getByText("Plants absorb water through their roots.")).toBeInTheDocument();
     expect(screen.getByText(/p\.12/)).toBeInTheDocument();
     expect(screen.getByText(/p\.13/)).toBeInTheDocument();

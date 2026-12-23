@@ -147,8 +147,8 @@ export default function Sidebar() {
   return (
     <aside className="sidebar">
       <div className="sidebar-logo">
-        <img src={logo} alt="Bodhi" />
-        BODHI
+        <img src={logo} alt="Cerebro" />
+        CEREBRO
       </div>
 
       <button className="btn-new-chat" onClick={() => navigate("/")}>

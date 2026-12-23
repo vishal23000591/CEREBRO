@@ -14,11 +14,11 @@ from app.services.openrouter_client import OpenRouterError
 from app.teachback.routes import router as teachback_router
 from app.topics.routes import router as topics_router
 
-logger = logging.getLogger("bodhi")
+logger = logging.getLogger("cerebro")
 
 settings = get_settings()
 
-app = FastAPI(title="Bodhi API", version="0.1.0")
+app = FastAPI(title="Cerebro API", version="0.1.0")
 
 app.add_middleware(
     CORSMiddleware,

@@ -1,6 +1,6 @@
 // vite.config.js
-import react from "file:///C:/Users/athul/Projects/Bodhi-2.0/frontend/node_modules/@vitejs/plugin-react/dist/index.js";
-import { defineConfig } from "file:///C:/Users/athul/Projects/Bodhi-2.0/frontend/node_modules/vite/dist/node/index.js";
+import react from "file:///C:/Users/athul/Projects/CEREBRO/frontend/node_modules/@vitejs/plugin-react/dist/index.js";
+import { defineConfig } from "file:///C:/Users/athul/Projects/CEREBRO/frontend/node_modules/vite/dist/node/index.js";
 var vite_config_default = defineConfig({
   plugins: [react()],
   server: {

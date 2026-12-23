@@ -4,7 +4,7 @@ A textbook-grounded AI tutor. Upload a PDF textbook, Cerebro extracts and
 topic-maps it, and the student picks a topic, gets taught, checks their own
 understanding, and practices — all answered only from that textbook.
 
-Full design doc: [`BODHI_Technical_Architecture.md`](BODHI_Technical_Architecture.md).
+Full design doc: [`CEREBRO_Technical_Architecture.md`](CEREBRO_Technical_Architecture.md).
 
 ## Stack
 

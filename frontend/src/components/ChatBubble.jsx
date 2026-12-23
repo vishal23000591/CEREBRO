@@ -56,7 +56,7 @@ export default function ChatBubble({ message, autoRead, language }) {
               <div className="chat-avatar">
                 <LeafIcon />
               </div>
-              <span className="chat-sender-name">Bodhi</span>
+              <span className="chat-sender-name">Cerebro</span>
             </>
           )}
           {isUser && time && <span className="chat-msg-time">{time}</span>}

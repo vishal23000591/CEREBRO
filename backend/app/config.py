@@ -7,7 +7,7 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
     mongo_uri: str = "mongodb://localhost:27017"
-    mongo_db_name: str = "bodhi"
+    mongo_db_name: str = "cerebro"
 
     openrouter_api_key: str = ""
     openrouter_chat_model: str = "nvidia/nemotron-3-ultra-550b-a55b:free"

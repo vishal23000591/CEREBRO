@@ -28,7 +28,7 @@ export default function Login() {
   return (
     <div className="auth-shell">
       <div className="auth-card">
-        <img src={logo} alt="Bodhi" className="logo" />
+        <img src={logo} alt="Cerebro" className="logo" />
         <h1>Welcome back</h1>
         <p className="tagline">Your book. Your language. Your understanding.</p>
         {error && <div className="form-error">{error}</div>}
@@ -52,7 +52,7 @@ export default function Login() {
           </button>
         </form>
         <div className="auth-switch">
-          New to Bodhi? <Link to="/signup">Create an account</Link>
+          New to Cerebro? <Link to="/signup">Create an account</Link>
         </div>
       </div>
     </div>

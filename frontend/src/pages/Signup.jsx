@@ -36,7 +36,7 @@ export default function Signup() {
   return (
     <div className="auth-shell">
       <div className="auth-card">
-        <img src={logo} alt="Bodhi" className="logo" />
+        <img src={logo} alt="Cerebro" className="logo" />
         <h1>Create your account</h1>
         <p className="tagline">Your book. Your language. Your understanding.</p>
         {error && <div className="form-error">{error}</div>}

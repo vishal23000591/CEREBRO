@@ -1111,7 +1111,7 @@ a {
 }
 
 /* Each turn (both sides) is its own card — timestamped header row, body,
-   and for Bodhi's replies, a labeled Sources strip. */
+   and for Cerebro's replies, a labeled Sources strip. */
 .chat-msg-card {
   border-radius: 16px;
   padding: 13px 18px 15px;

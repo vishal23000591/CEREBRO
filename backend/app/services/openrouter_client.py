@@ -28,8 +28,8 @@ def _headers() -> dict[str, str]:
     return {
         "Authorization": f"Bearer {settings.openrouter_api_key}",
         "Content-Type": "application/json",
-        "HTTP-Referer": "https://bodhi.app",
-        "X-Title": "Bodhi",
+        "HTTP-Referer": "https://github.com/vishal23000591/CEREBRO",
+        "X-Title": "Cerebro",
     }
 
 

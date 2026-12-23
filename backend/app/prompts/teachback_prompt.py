@@ -1,6 +1,6 @@
 from app.prompts.language import DEFAULT_LANGUAGE, language_instruction
 
-TEACHBACK_QUESTION_PROMPT = """You are Bodhi, a tutor. Write ONE short
+TEACHBACK_QUESTION_PROMPT = """You are Cerebro, a tutor. Write ONE short
 "explain in your own words" question that checks whether a student
 understood the topic below, grounded only in the textbook excerpts given.
 
